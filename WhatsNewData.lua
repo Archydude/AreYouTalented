@@ -2,10 +2,13 @@
 ArchdudeWhatsNew:Register("AreYouTalented", {
 	title = "Are You Talented?",
 	icon = "Interface\\Icons\\Ability_Marksmanship",
-	version = "1.3.1",
+	version = "1.3.2",
 	seen = "AreYouTalentedWhatsNew",
 	saved = { "AreYouTalentedDB" },
 	changes = {
+		{ "1.3.2",
+			"Fixed: typing in the search box of the game's options (Esc > Options) could show the error \"AddOn 'AreYouTalented' tried to call the protected function 'IsUserOAuthed()'\".",
+		},
 		{ "1.3.1",
 			"Fixed: leaving a party or raid no longer interrupts checking another player's spec outside your group, and the inspect window is left clean when you open it yourself.",
 			"Fixed: spec icons on raid frames and raid-style party frames no longer sit over debuffs, role icons, or ready-check icons.",

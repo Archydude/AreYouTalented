@@ -60,7 +60,7 @@ Are You Talented? puts each party and raid member's spec right on their frame: t
 
 This addon was made with AI.
 
-**Feedback and bug reports are welcome** in the comments.
+**Feedback, suggestions, and bug reports are welcome** in the comments or by sending me a message on Discord.
 ```
 ---
 
@@ -68,11 +68,11 @@ This addon was made with AI.
 
 ## B. Upload File form
 
-**File:** `dist\AreYouTalented-1.3.1.zip`
+**File:** `dist\AreYouTalented-1.3.2.zip`
 
 **Display name**
 ```
-Are You Talented? 1.3.1
+Are You Talented? 1.3.2
 ```
 
 **Release type:** `Release`
@@ -81,6 +81,9 @@ Are You Talented? 1.3.1
 
 **Changelog** (paste only the newest part; paste older parts too if they never went up)
 ```markdown
+1.3.2
+- Fixed: typing in the search box of the game's options (Esc > Options) could show the error "AddOn 'AreYouTalented' tried to call the protected function 'IsUserOAuthed()'".
+
 1.3.1
 - Fixed: leaving a party or raid no longer interrupts checking another player's spec outside your group, and the inspect window is left clean when you open it yourself.
 - Fixed: spec icons on raid frames and raid-style party frames no longer sit over debuffs, role icons, or ready-check icons.

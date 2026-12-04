@@ -48,7 +48,11 @@ function ns.CreateOptions()
 	local function control(kind, s, options, tooltip)
 		local init = Settings.CreateControlInitializer("AreYouTalentedSettings" .. kind .. "Template", s,
 			options, tooltip)
-		layout:AddInitializer(init)
+		if Settings.RegisterInitializer then
+			Settings.RegisterInitializer(category, init)
+		else
+			layout:AddInitializer(init)
+		end
 		return init
 	end
 
@@ -78,13 +82,23 @@ function ns.CreateOptions()
 	end)
 	control("Slider", setting("size", VarType.Number, "Icon size"), sizeOptions,
 		"How big the icon is. On raid frames and raid-style party frames the icon grows and shrinks with the frame, up to about a third of its height; a smaller size here shrinks it.")
-	local tooltipInit = checkbox("tooltip", "Show specs on player tooltips",
+	checkbox("tooltip", "Show specs on player tooltips",
 		"Add a line like \"Talents: Fury (5/41/5)\" to the tooltip of a player whose talents were read: your party or raid members, and you.")
 	local othersInit = checkbox("others", "Players outside your group too",
 		"Also read the talents of any player you point at or target, so their tooltip gets the line too. "
 			.. "It shows a moment after the mouse settles on them, while you're out of combat. Needs Show specs on player tooltips.")
-	if othersInit and othersInit.SetParentInitializer then
-		othersInit:SetParentInitializer(tooltipInit, function() return ns.db.tooltip end)
+	-- Dim "Players outside your group too" when tooltips are off without calling
+	-- SetParentInitializer: that writes .parentInitializer from addon code, which the options
+	-- search box reads unprotected, tainting search results and blocking Blizzard's Discord
+	-- button (ADDON_ACTION_FORBIDDEN on IsUserOAuthed).
+	if othersInit then
+		if othersInit.Indent then othersInit:Indent() end
+		if othersInit.AddModifyPredicate then
+			othersInit:AddModifyPredicate(function() return ns.db.tooltip end)
+		end
+		if othersInit.AddEvaluateStateCVar then
+			othersInit:AddEvaluateStateCVar("AREYOUTALENTED_TOOLTIP")
+		end
 	end
 
 	Settings.RegisterAddOnCategory(category)
